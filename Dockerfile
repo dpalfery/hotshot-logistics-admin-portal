@@ -1,7 +1,7 @@
 # =============================================================================
 # STAGE 1: Build the application
 # =============================================================================
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy solution and project files first for better layer caching
@@ -32,7 +32,7 @@ RUN dotnet publish "HotshotLogistics.Api.csproj" -c Release -o /app/publish /p:U
 # - No shell, no package manager (reduced attack surface)
 # - Non-root by default
 # - No apt/dpkg vulnerabilities
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-jammy-chiseled-extra AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS runtime
 WORKDIR /app
 
 # Copy published files (chiseled images run as non-root 'app' user by default)
